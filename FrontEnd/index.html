@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RecipeAI – Semantic Search & AI Recipes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>AI Recipe Suggestion</h1>
+    <p class="subtitle">
+      Search recipes or generate a new one with AI 🧑‍🍳
+    </p>
+
+    <!-- SEMANTIC SEARCH SECTION -->
+    <section class="card">
+      <h2>Search Recipes (Semantic Search)</h2>
+      <form id="search-form">
+        <label for="query">Search Recipes:</label>
+        <input
+          type="text"
+          id="query"
+          placeholder="e.g. spicy rice, vegan pasta, light salad"
+          required
+        />
+        <button type="submit">Search</button>
+      </form>
+      <div id="results"></div>
+    </section>
+
+    <!-- GENERATOR SECTION -->
+    <section class="card">
+      <h2>Generate New Recipe with AI</h2>
+      <form id="recipe-form">
+        <div class="form-control">
+          <label for="dishName">Dish name</label>
+          <input type="text" id="dishName" placeholder="e.g., High-protein Pasta" required />
+        </div>
+
+        <div class="form-control">
+          <label>Dietary restrictions:</label>
+          <div class="diet-options">
+            <label><input type="checkbox" id="isVegan" /> Vegan</label>
+            <label><input type="checkbox" id="isGlutenFree" /> Gluten-free</label>
+          </div>
+        </div>
+
+        <div class="form-control">
+          <label for="specialInstructions">Special instructions</label>
+          <textarea
+            id="specialInstructions"
+            placeholder="e.g., high protein, no nuts, extra spicy..."
+          ></textarea>
+        </div>
+
+        <button type="submit" id="generate-btn">🍲 Generate Recipe</button>
+        <p id="status" class="status"></p>
+      </form>
+
+      <section id="recipe-section" class="recipe-card hidden">
+        <h3>Suggested Recipe</h3>
+        <div id="recipe-text" class="recipe-markdown"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- FLOATING CHAT WIDGET -->
+  <div class="chat-widget">
+    <button id="chat-toggle" class="chat-toggle-btn">💬</button>
+
+    <div id="chat-panel" class="chat-panel hidden">
+      <div class="chat-header">
+        <span>RecipeAI Assistant</span>
+        <button id="chat-close" class="chat-close-btn">&times;</button>
+      </div>
+      <div id="chat-body" class="chat-body"></div>
+      <div class="chat-input-row">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Ask about recipes, tips..."
+        />
+        <button id="chat-send" class="chat-send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
